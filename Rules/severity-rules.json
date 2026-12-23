@@ -1,0 +1,63 @@
+{
+  "rule_set_name": "SOC Alert Severity Configuration",
+  "version": "1.0",
+  "description": "Risk scoring and severity assignment configuration.",
+  "scoring_method": "Weighted Rule-Based Risk Scoring",
+  "confidence_weight": 0.6,
+  "thresholds": {
+    "critical": 85,
+    "high": 70,
+    "medium": 45
+  },
+  "asset_weights": {
+    "critical": 20,
+    "high": 15,
+    "medium": 10,
+    "low": 0
+  },
+  "indicator_weights": {
+    "repeated_failed_logins": 15,
+    "encoded_powershell": 15,
+    "known_suspicious_ip": 15,
+    "suspicious_executable": 15,
+    "account_discovery": 8,
+    "service_creation": 15,
+    "network_scanning": 10,
+    "single_failed_login": 0,
+    "scheduled_task_creation": 12,
+    "routine_system_query": 0
+  },
+  "authentication_weights": {
+    "high_attempt_threshold": 10,
+    "high_attempt_weight": 10,
+    "medium_attempt_threshold": 5,
+    "medium_attempt_weight": 5,
+    "low_attempt_weight": 0
+  },
+  "severity_levels": [
+    {
+      "name": "Critical",
+      "minimum_score": 85,
+      "priority": 1,
+      "action": "Immediate Investigation"
+    },
+    {
+      "name": "High",
+      "minimum_score": 70,
+      "priority": 2,
+      "action": "Priority Investigation"
+    },
+    {
+      "name": "Medium",
+      "minimum_score": 45,
+      "priority": 3,
+      "action": "Analyst Review"
+    },
+    {
+      "name": "Low",
+      "minimum_score": 0,
+      "priority": 4,
+      "action": "Routine Monitoring"
+    }
+  ]
+}
