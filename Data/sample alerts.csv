@@ -1,0 +1,11 @@
+alert_id,timestamp,hostname,username,source_ip,destination_ip,event_type,description,process_name,command_line,failed_attempts,asset_criticality,indicator,confidence
+SOC-ALERT-001,2026-12-20T09:15:00Z,WIN-DC01,administrator,203.0.113.25,192.0.2.10,authentication,Multiple failed login attempts detected against an administrative account,winlogon.exe,,18,critical,repeated_failed_logins,95
+SOC-ALERT-002,2026-12-20T09:22:00Z,WIN-WS05,user01,192.0.2.45,192.0.2.20,process_execution,PowerShell executed with encoded command arguments,powershell.exe,powershell.exe -EncodedCommand <REDACTED_SAMPLE>,0,high,encoded_powershell,92
+SOC-ALERT-003,2026-12-20T09:35:00Z,WIN-WS08,user02,192.0.2.55,203.0.113.80,network_connection,Connection observed to a configured suspicious IP indicator,unknown.exe,,0,medium,known_suspicious_ip,88
+SOC-ALERT-004,2026-12-20T10:05:00Z,WIN-SRV02,SYSTEM,192.0.2.60,192.0.2.10,process_execution,Unexpected executable launched from a temporary directory,unknown.exe,C:\Temp\unknown.exe,0,critical,suspicious_executable,90
+SOC-ALERT-005,2026-12-20T10:18:00Z,WIN-WS12,user03,192.0.2.70,192.0.2.10,account_activity,Unusual account discovery activity detected,net.exe,net.exe user,0,medium,account_discovery,80
+SOC-ALERT-006,2026-12-20T10:30:00Z,WIN-SRV03,SYSTEM,192.0.2.75,192.0.2.10,privilege_activity,Unexpected Windows service creation observed,services.exe,sc.exe create SampleService,0,high,service_creation,91
+SOC-ALERT-007,2026-12-20T10:45:00Z,WIN-WS15,user04,192.0.2.80,192.0.2.90,network_activity,Repeated connection attempts to multiple internal hosts,scanner.exe,,0,medium,network_scanning,85
+SOC-ALERT-008,2026-12-20T11:00:00Z,WIN-WS18,user05,192.0.2.85,192.0.2.10,authentication,Single failed login attempt recorded,winlogon.exe,,1,low,single_failed_login,35
+SOC-ALERT-009,2026-12-20T11:12:00Z,WIN-WS20,user06,192.0.2.95,192.0.2.10,scheduled_task,Unexpected scheduled task creation detected,schtasks.exe,schtasks.exe /create /tn SampleTask,0,high,scheduled_task_creation,87
+SOC-ALERT-010,2026-12-20T11:25:00Z,WIN-WS25,user07,192.0.2.100,192.0.2.10,system_information,Routine system information query observed,systeminfo.exe,systeminfo.exe,0,low,routine_system_query,20
