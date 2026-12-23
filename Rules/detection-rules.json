@@ -1,0 +1,107 @@
+{
+  "rule_set_name": "Automated SOC Detection Rules",
+  "version": "1.0",
+  "description": "Configurable detection indicators for automated SOC alert triage.",
+  "rules": [
+    {
+      "rule_id": "DET-001",
+      "name": "Repeated Failed Authentication",
+      "indicator": "repeated_failed_logins",
+      "event_type": "authentication",
+      "description": "Detects repeated failed authentication attempts against an account.",
+      "severity_hint": "High",
+      "mitre_technique": "T1110",
+      "enabled": true
+    },
+    {
+      "rule_id": "DET-002",
+      "name": "Encoded PowerShell Execution",
+      "indicator": "encoded_powershell",
+      "event_type": "process_execution",
+      "description": "Identifies PowerShell execution containing encoded command arguments.",
+      "severity_hint": "High",
+      "mitre_technique": "T1059.001",
+      "enabled": true
+    },
+    {
+      "rule_id": "DET-003",
+      "name": "Suspicious Network Indicator",
+      "indicator": "known_suspicious_ip",
+      "event_type": "network_connection",
+      "description": "Identifies network connections matching a configured suspicious indicator.",
+      "severity_hint": "High",
+      "mitre_technique": null,
+      "enabled": true
+    },
+    {
+      "rule_id": "DET-004",
+      "name": "Suspicious Executable Activity",
+      "indicator": "suspicious_executable",
+      "event_type": "process_execution",
+      "description": "Identifies unexpected executable activity requiring endpoint investigation.",
+      "severity_hint": "High",
+      "mitre_technique": null,
+      "enabled": true
+    },
+    {
+      "rule_id": "DET-005",
+      "name": "Account Discovery Activity",
+      "indicator": "account_discovery",
+      "event_type": "account_activity",
+      "description": "Identifies unusual account discovery behavior.",
+      "severity_hint": "Medium",
+      "mitre_technique": "T1087",
+      "enabled": true
+    },
+    {
+      "rule_id": "DET-006",
+      "name": "Unexpected Service Creation",
+      "indicator": "service_creation",
+      "event_type": "privilege_activity",
+      "description": "Identifies unexpected Windows service creation activity.",
+      "severity_hint": "High",
+      "mitre_technique": "T1569.002",
+      "enabled": true
+    },
+    {
+      "rule_id": "DET-007",
+      "name": "Network Scanning Activity",
+      "indicator": "network_scanning",
+      "event_type": "network_activity",
+      "description": "Identifies repeated connection attempts to multiple hosts.",
+      "severity_hint": "Medium",
+      "mitre_technique": "T1046",
+      "enabled": true
+    },
+    {
+      "rule_id": "DET-008",
+      "name": "Single Failed Authentication",
+      "indicator": "single_failed_login",
+      "event_type": "authentication",
+      "description": "Identifies an isolated failed authentication attempt.",
+      "severity_hint": "Low",
+      "mitre_technique": null,
+      "enabled": true
+    },
+    {
+      "rule_id": "DET-009",
+      "name": "Scheduled Task Creation",
+      "indicator": "scheduled_task_creation",
+      "event_type": "scheduled_task",
+      "description": "Identifies unexpected scheduled task creation.",
+      "severity_hint": "High",
+      "mitre_technique": "T1053",
+      "enabled": true
+    },
+    {
+      "rule_id": "DET-010",
+      "name": "Routine System Information Query",
+      "indicator": "routine_system_query",
+      "event_type": "system_information",
+      "description": "Identifies routine system information collection activity.",
+      "severity_hint": "Low",
+      "mitre_technique": null,
+      "enabled": true
+    }
+  ]
+}
