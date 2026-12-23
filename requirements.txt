@@ -1,0 +1,5 @@
+# Automated SOC Alert Triage
+# Python 3.10 or later recommended.
+#
+# The project currently uses Python standard-library modules.
+# No third-party dependencies are required.
